@@ -64,8 +64,20 @@
 				"title": "QMK Compile"
 			},
 			{
+				"command": "qmk-action-button.compileDatabase",
+				"title": "QMK Compile Database"
+			},
+			{
 				"command": "qmk-action-button.flash",
 				"title": "QMK Flash"
+			},
+			{
+				"command": "qmk-action-button.flashLeft",
+				"title": "QMK Flash - Left"
+			},
+			{
+				"command": "qmk-action-button.flashRight",
+				"title": "QMK Flash - Right"
 			},
 			{
 				"command": "qmk-action-button.menu",
@@ -78,6 +90,38 @@
 			{
 				"command": "qmk-action-button.columnKeymap",
 				"title": "QMK Keymap to Columns"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "qmk-action-button.compile",
+				"key": "",
+				"mac": ""
+			},
+			{
+				"command": "qmk-action-button.compileDatabase",
+				"key": "",
+				"mac": ""
+			},
+			{
+				"command": "qmk-action-button.flash",
+				"key": "",
+				"mac": ""
+			},
+			{
+				"command": "qmk-action-button.flashLeft",
+				"key": "",
+				"mac": ""
+			},
+			{
+				"command": "qmk-action-button.flashRight",
+				"key": "",
+				"mac": ""
+			},
+			{
+				"command": "qmk-action-button.menu",
+				"key": "",
+				"mac": ""
 			}
 		],
 		"menus": {

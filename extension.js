@@ -154,7 +154,7 @@ async function activate(context) {
 		})
 	})
 
-	let compileCommand = vscode.commands.registerCommand("qmk-action-button.compile", async function () {
+	async function compile(compileType) {
 		let activeEditor = vscode.window.activeTextEditor
 		if (!activeEditor) {
 			return
@@ -180,9 +180,9 @@ async function activate(context) {
 		terminal.sendText(`qmk compile -kb ${boardName} -km ${keymapName}${extraArgs !== "" ? " " + extraArgs : ""}`, getRunType())
 
 		terminal.show()
-	})
+	}
 
-	let flashCommand = vscode.commands.registerCommand("qmk-action-button.flash", async function (flashType) {
+	async function flash(flashType) {
 		let activeEditor = vscode.window.activeTextEditor
 		if (!activeEditor) {
 			return
@@ -219,7 +219,27 @@ async function activate(context) {
 		terminal.sendText(`qmk flash -kb ${boardName} -km ${keymapName}${extraArgs !== "" ? " " + extraArgs : ""}`, getRunType())
 
 		terminal.show()
+	}
+	
+	let compileCommand = vscode.commands.registerCommand("qmk-action-button.compile", async function (compileType) {
+		compile(compileType)
 	})
+
+	let compileDBCommand = vscode.commands.registerCommand("qmk-action-button.compileDatabase", async function () {
+		compile("compiledb")
+	})
+
+	let flashCommand = vscode.commands.registerCommand("qmk-action-button.flash", async function (flashType) {
+		flash(flashType)
+	})
+
+	let flashLeftCommand = vscode.commands.registerCommand("qmk-action-button.flashLeft", async function () {
+		flash("left")
+	}) 
+
+	let flashRightCommand = vscode.commands.registerCommand("qmk-action-button.flashRight", async function () {
+		flash("right")
+	}) 
 
 	let menuCommand = vscode.commands.registerCommand("qmk-action-button.menu", function () {
 		let commandList = ["QMK Compile", "QMK Flash"]
@@ -250,7 +270,7 @@ async function activate(context) {
 		})
 	})
 
-	context.subscriptions.push(compileCommand, flashCommand, menuCommand)
+	context.subscriptions.push(compileCommand, compileDBCommand, flashCommand, flashLeftCommand, flashRightCommand, menuCommand)
 }
 
 function deactivate() {}
